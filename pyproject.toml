@@ -1,0 +1,30 @@
+[project]
+name = "py-crcrsa"
+version = "0.1.0"
+description = "Python module for ECG-based cardiorespiratory coupling asses"
+authors = [
+    {name = "Jose Eduardo Perez Najar",email = "edupernaj@gmail.com"}
+]
+license = "MIT"
+requires-python = ">=3.14"
+dependencies = [
+    "numpy (>=2.5.5,<3.0.0)",
+    "scipy (>=1.18.1,<2.0.0)",
+    "pycwt (>=0.5.0b0,<0.6.0)",
+    "matplotlib (>=3.11.2,<4.0.0)",
+    "pandas (>=3.1.2,<4.0.0)"
+]
+
+[dependency-groups]
+dev = [
+    "ruff (>=0.17.7,<0.18.0)",
+    "pytest (>=9.2.0,<10.0.0)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry]
+package-mode = false

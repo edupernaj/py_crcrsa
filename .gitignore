@@ -1,0 +1,19 @@
+.venv
+/dist/
+__pycache__
+.vscode
+.DS_Store
+RELEASE_PLAN.md
+
+# Local/private research data
+data/*
+!data/README.md
+
+# Outputs to ignore
+output/*
+output_RISRSA25
+output_RespHRV
+output_RespHRV_CPTPB
+
+# tests folder to ignore
+_test/*
