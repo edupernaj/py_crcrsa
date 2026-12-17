@@ -4,6 +4,22 @@ Wavelet analysis of cardiorespiratory coupling (CRC) and respiratory heart rate
 variability from a raw ECG. Install the local project with Python 3.14 and
 `python -m pip install .`, or run `poetry install` for development.
 
+## Run the example
+
+After installing dependencies, run [quickstart.py](examples/quickstart.py)
+from the repository root. Poetry runs in non-package mode, so include
+`src` on the import path.
+
+```sh
+PYTHONPATH=src poetry run python examples/quickstart.py
+```
+
+The example generates two minutes of synthetic ECG at 12 breaths/min.
+Compare the breathing rate estimated from EDR with the supplied RSA target
+of 0.20 Hz. It also prints CRC, RR wavelet power, mean RR and RMSSD.
+To use your own ECG, replace the synthetic array and set the sampling rate.
+For spontaneous breathing, omit `resp_freq` from the RSA call.
+
 ## One recording
 
 Supply a finite ECG array with channels in rows and samples in columns. The
