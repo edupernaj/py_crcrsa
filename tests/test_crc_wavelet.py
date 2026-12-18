@@ -45,6 +45,18 @@ def test_crc_fallback_matches_normalized_pycwt(monkeypatch):
         np.testing.assert_allclose(fallback[key], standard[key], rtol=1e-12, atol=1e-12)
 
 
+@pytest.mark.parametrize("error", [RuntimeError("XWT failed"), UserWarning("unrelated")])
+def test_crc_propagates_unrelated_xwt_errors(monkeypatch, error):
+    def fail_xwt(*args, **kwargs):
+        raise error
+
+    monkeypatch.setattr(pycwt, "xwt", fail_xwt)
+    time = np.arange(480) / 4
+    with pytest.raises(type(error)) as caught:
+        calculate_crc(np.sin(time), np.cos(time), time, 4)
+    assert caught.value is error
+
+
 @pytest.mark.parametrize("constant_signal", ["rr_intervals", "edr"])
 def test_crc_rejects_constant_signals(constant_signal):
     time = np.arange(120) / 4
