@@ -1,17 +1,16 @@
 # py-crcrsa
 
 Wavelet analysis of cardiorespiratory coupling (CRC) and respiratory heart rate
-variability from a raw ECG. Install the local project with Python 3.14 and
+variability from a raw ECG. Install the local project with Python 3.11 or newer and
 `python -m pip install .`, or run `poetry install` for development.
 
 ## Run the example
 
 After installing dependencies, run [quickstart.py](examples/quickstart.py)
-from the repository root. Poetry runs in non-package mode, so include
-`src` on the import path.
+from the repository root after running `poetry install`.
 
 ```sh
-PYTHONPATH=src poetry run python examples/quickstart.py
+poetry run python examples/quickstart.py
 ```
 
 The example generates two minutes of synthetic ECG at 12 breaths/min.
@@ -66,3 +65,23 @@ intervals break consecutive pairs.
 
 For already resampled data, import `calculate_crc` or `calculate_rsa` directly
 from `py_crcrsa`. Run the synthetic tests with `poetry run pytest`.
+
+## Compatibility checks
+
+The [compatibility workflow](.github/workflows/compatibility.yml) tests the
+installed wheel on Python 3.11–3.15 with the newest compatible dependencies
+selected by pip. A separate Python 3.11 job pins all four direct dependencies
+to their declared minimums. Update that job when changing the minimums.
+
+To reproduce the minimum check from the repository root on macOS or Linux,
+use a fresh environment outside the Poetry project environment.
+
+```sh
+python3.11 -m venv .venv-min
+source .venv-min/bin/activate
+python -m pip install . pytest numpy==2.2.6 scipy==1.15.3 matplotlib==3.10.3 pycwt==0.5.0b0
+python -m pip check
+python -m pytest -q tests
+MPLBACKEND=Agg python examples/quickstart.py
+deactivate
+```
