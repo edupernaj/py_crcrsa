@@ -1,8 +1,8 @@
 """Run CRC and RSA on two minutes of synthetic three-channel ECG."""
 
 import numpy as np
-from py_crcrsa import crc_assessment, rsa_assessment 
-from py_crcrsa.plotting import plot_crc_spectrum
+
+from py_crcrsa import crc_assessment, rsa_assessment
 
 
 def synthetic_ecg(fs: int, breathing_hz: float) -> np.ndarray:

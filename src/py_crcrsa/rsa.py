@@ -53,7 +53,7 @@ def calculate_rsa(
     S0 = 1 / (mother.flambda() * f_max)
     J = int(np.ceil(np.log2(f_max / f_min) / dj))
 
-    cwt, sj, freqs, coi, _, _ = wavelet.cwt(
+    cwt, _sj, freqs, coi, _, _ = wavelet.cwt(
         signal=rr_intervals - rr_intervals.mean(),
         dt=dt,
         dj=dj,

@@ -215,9 +215,9 @@ def _detect_r_peaks(x: np.ndarray, fs: float) -> tuple[np.ndarray, int]:
     # orientation with the clearer, more numerous QRS candidates instead of assuming positive R
     # waves. A 300-ms minimum distance still permits fast sinus rhythm while rejecting double
     # counting within one QRS complex.
-    min_peak_distance = max(int(round(0.50 * fs)), 1)
+    min_peak_distance = max(round(0.50 * fs), 1)
     prominence = max(0.7 * float(np.std(x)), np.finfo(float).eps)
-    search_radius = max(int(round(0.03 * fs)), 1)
+    search_radius = max(round(0.03 * fs), 1)
     candidates: list[tuple[float, np.ndarray, int]] = []
 
     for polarity in (1, -1):
@@ -253,8 +253,8 @@ def _calculate_r_amplitude_features(
     ecg: np.ndarray, r_peaks: np.ndarray, fs: float
 ) -> tuple[np.ndarray, np.ndarray]:
     """Measure each beat's local R-wave amplitude across all leads."""
-    pre = int(round(0.08 * fs))
-    post = int(round(0.08 * fs))
+    pre = round(0.08 * fs)
+    post = round(0.08 * fs)
 
     # Ignore beats that are too close to the start or end of the recording to compute a stable local
     # baseline around the R peak.

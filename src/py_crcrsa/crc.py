@@ -81,7 +81,7 @@ def calculate_crc(
     J = int(np.ceil(np.log2(f_max / f_min) / dj))
 
     # Wavelet coherence supplies the shared time-frequency strength term.
-    transform = dict(dt=dt, dj=dj, s0=S0, J=J, wavelet=mother)
+    transform = {"dt": dt, "dj": dj, "s0": S0, "J": J, "wavelet": mother}
     wct, awct, coi, freq, _ = wavelet.wct(
         rr_z, edr_z, normalize=False, sig=False, **transform
     )
@@ -95,7 +95,10 @@ def calculate_crc(
     xwt_error = None
     try:
         xwt, *_ = wavelet.xwt(rr_z, edr_z, normalize=False, **transform)
-    except Exception as exc:
+    except Warning as exc:
+        # PyCWT raises a generic Warning for this specific estimation failure.
+        if "AR(1)" not in str(exc):
+            raise
         xwt_method = "direct_cwt_fallback"
         xwt_error = f"{type(exc).__name__}: {exc}"
         w1, *_ = wavelet.cwt(rr_z, **transform)
