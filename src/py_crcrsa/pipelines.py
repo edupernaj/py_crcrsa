@@ -3,7 +3,7 @@
 import numpy as np
 
 from .crc import calculate_crc
-from .edr import edr_extraction_simple
+from .edr import DEFAULT_RESP_BAND, edr_extraction_simple
 from .filtering import filter_ecg
 from .postprocessing import edr_postprocessing
 from .results import CRCResult, RSAResult
@@ -64,7 +64,7 @@ def crc_assessment(
     fs: float,
     *,
     resample_fs: float = 4.0,
-    resp_band: tuple[float, float] = (0.08, 0.7),
+    resp_band: tuple[float, float] = DEFAULT_RESP_BAND,
     resp_freq: float | None = None,
     detection_lead: int | None = None,
 ) -> CRCResult:
@@ -97,7 +97,7 @@ def rsa_assessment(
     fs: float,
     *,
     resample_fs: float = 4.0,
-    resp_band: tuple[float, float] = (0.05, 0.6),
+    resp_band: tuple[float, float] = DEFAULT_RESP_BAND,
     resp_freq: float | None = None,
     detection_lead: int | None = None,
 ) -> RSAResult:

@@ -14,13 +14,15 @@ import numpy as np
 from scipy.interpolate import PchipInterpolator
 from scipy.signal import butter, find_peaks, sosfiltfilt, welch
 
+DEFAULT_RESP_BAND = (0.08, 0.7)
+
 
 def edr_extraction_simple(
     ecg: np.ndarray,
     fs: float,
     output_fs: float,
     detection_lead: int | None = None,
-    resp_band: tuple[float, float] = (0.08, 0.7),
+    resp_band: tuple[float, float] = DEFAULT_RESP_BAND,
     resp_freq: float | None = None,
     min_rr_valid_fraction: float = 0.80,
     min_duration_s: float = 30.0,

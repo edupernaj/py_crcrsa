@@ -29,6 +29,7 @@ def test_automatic_frequency_and_override(ecg, channels, monkeypatch):
     assert isinstance(crc, CRCResult)
     assert isinstance(rsa, RSAResult)
     for result in (crc, rsa):
+        assert result.quality["resp_band_hz"] == (0.08, 0.7)
         assert result.resp_freq_source == "edr"
         assert result.resp_freq == pytest.approx(0.2, abs=0.01)
         assert result.resp_rate_bpm == pytest.approx(12, abs=0.6)

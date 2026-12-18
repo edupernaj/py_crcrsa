@@ -41,7 +41,9 @@ rsa = rsa_assessment(ecg, fs=250, resp_freq=0.2)
 
 By default the strongest Welch spectral peak in the filtered ECG-derived
 respiration (EDR) signal sets one reference frequency for the recording.
-`resp_band=(0.05, 0.6)` controls filtering and peak selection in Hz. Supplying
+Both pipelines default to the CPT preprocessing band, `resp_band=(0.08, 0.7)` Hz,
+for EDR filtering and peak selection. The wavelet grid ends at 0.6 Hz, so an
+automatic peak above 0.6 Hz raises a ValueError. Supplying
 `resp_freq` in Hz bypasses peak selection. Both calls require usable EDR and
 beat detections. For a changing paced protocol, apply the known schedule to
 the full maps in the research workflow.
