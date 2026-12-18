@@ -64,7 +64,7 @@ def crc_assessment(
     fs: float,
     *,
     resample_fs: float = 4.0,
-    resp_band: tuple[float, float] = (0.05, 0.6),
+    resp_band: tuple[float, float] = (0.08, 0.7),
     resp_freq: float | None = None,
     detection_lead: int | None = None,
 ) -> CRCResult:
