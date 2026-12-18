@@ -1,18 +1,43 @@
 [project]
 name = "py-crcrsa"
 version = "0.1.0"
-description = "Python module for ECG-based cardiorespiratory coupling asses"
+description = "Wavelet-based analysis of cardiorespiratory coupling and respiratory heart rate variability from ECG signals"
+readme = "README.md"
 authors = [
     {name = "Jose Eduardo Perez Najar",email = "edupernaj@gmail.com"}
 ]
 license = "MIT"
-requires-python = ">=3.14"
+requires-python = ">=3.11"
+
+keywords = [
+    "ECG",
+    "cardiorespiratory coupling",
+    "respiratory sinus arrhythmia",
+    "HRV",
+    "wavelet",
+    "physiology",
+    "biomedical engineering"
+]
+
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Operating System :: OS Independent"
+]
+
 dependencies = [
-    "numpy (>=2.5.5,<3.0.0)",
-    "scipy (>=1.18.1,<2.0.0)",
+    "numpy (>=2.2.6,<3.0.0)",
+    "scipy (>=1.15.3,<2.0.0)",
     "pycwt (>=0.5.0b0,<0.6.0)",
-    "matplotlib (>=3.11.2,<4.0.0)",
-    "pandas (>=3.1.2,<4.0.0)"
+    "matplotlib (>=3.10.3,<4.0.0)",
+    "pandas (>=3.1.2,<4.0.0)",
 ]
 
 [dependency-groups]
@@ -21,10 +46,25 @@ dev = [
     "pytest (>=9.2.0,<10.0.0)"
 ]
 
+[project.urls]
+Homepage = "https://github.com/edupernaj/py_crcrsa"
+Repository = "https://github.com/edupernaj/py_crcrsa"
+Issues = "https://github.com/edupernaj/py_crcrsa/issues"
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
 build-backend = "poetry.core.masonry.api"
 
 [tool.poetry]
-package-mode = false
+packages = [{ include = "py_crcrsa", from = "src" }]
+
+# Keep newer wheels in the development lock on Python 3.12+.
+[tool.poetry.dependencies]
+numpy = [
+    {version = ">=2.2.6,<3", python = "<3.12"},
+    {version = ">=2.5.2,<3", python = ">=3.12"},
+]
+scipy = [
+    {version = ">=1.15.3,<2", python = "<3.12"},
+    {version = ">=1.18.0,<2", python = ">=3.12"},
+]
