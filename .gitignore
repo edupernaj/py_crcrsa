@@ -21,3 +21,4 @@ _test/*
 
 # validate script to crc-analysis
 examples/validate_crcanalysis.py
+examples/validate_risrsa25.py
