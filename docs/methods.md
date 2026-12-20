@@ -18,12 +18,16 @@
 
 Both transforms use a complex Morlet wavelet with parameter 6 and 12 scales
 per octave, covering approximately 0.02–0.60 Hz. At each frequency and time,
-let `Wrr` and `Wedr` be the transforms of the **standardized** signals.
+let $W_{\mathrm{RR}}$ and $W_{\mathrm{EDR}}$ be the transforms of the
+**standardized** signals. The star denotes complex conjugation.
 
-```text
-XWT = Wrr × conjugate(Wedr)
-CRC = |XWT|² × |WCT|
-```
+$$
+\mathrm{XWT}(s,t) = W_{\mathrm{RR}}(s,t)\,W_{\mathrm{EDR}}^{*}(s,t)
+$$
+
+$$
+\mathrm{CRC}(s,t) = |\mathrm{XWT}(s,t)|^2\,|\mathrm{WCT}(s,t)|
+$$
 
 `WCT` is the coherence array returned by PyCWT. CRC weights shared power by
 coherence and can exceed one. It is not a probability. A high value alone
@@ -32,7 +36,13 @@ If PyCWT raises its AR(1) estimation warning, the pipeline computes XWT
 directly from the two transforms. Inspect `xwt_method` and `xwt_error`.
 
 The RSA pipeline subtracts the mean RR interval while retaining the scale
-in milliseconds. It computes `power = |CWT(RR − mean(RR))|²` in ms².
+in milliseconds. The resulting power map has units of ms².
+
+$$
+P_{\mathrm{RR}}(s,t) =
+\left|\mathrm{CWT}\!\left[\mathrm{RR}-\overline{\mathrm{RR}}\right](s,t)\right|^2
+$$
+
 This is local wavelet power, distinct from a power spectral density in ms²/Hz.
 
 ## Why the two band settings matter
