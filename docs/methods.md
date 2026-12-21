@@ -63,8 +63,11 @@ averaging over time, especially for short recordings or slow breathing.
 
 ## Further reading
 
+- [Li et al., A novel dynamic cardiorespiratory coupling quantification method reveals the effect of aging on the autonomic nervous system” Chaos: An Interdisciplinary Journal of Nonlinear Science](https://pubs.aip.org/aip/cha/article-abstract/33/12/123106/2925778/A-novel-dynamic-cardiorespiratory-coupling?redirectedFrom=fulltext) publishes the method this package is based on.
 - [Charlton et al., Breathing Rate Estimation From the Electrocardiogram and Photoplethysmogram](https://pubmed.ncbi.nlm.nih.gov/29990026/) reviews respiratory information in cardiovascular signals.
 - [Grinsted, Moore and Jevrejeva, Application of the cross wavelet transform and wavelet coherence to geophysical time series](https://doi.org/10.5194/npg-11-561-2004) explains the underlying transforms.
+- [Addison, P. S. (2017). The Illustrated Wavelet Transform Handbook: Introductory Theory and Applications in Science, Engineering, Medicine and Finance, Second Edition (2nd ed.). CRC Press](https://doi.org/10.1201/9781315372556)
+
 
 These references provide methodological background. The weighting and
 summary conventions above describe this implementation.

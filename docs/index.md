@@ -1,7 +1,13 @@
 # From ECG to a coupling map
 
-Can you recover a known breathing rhythm from the ECG alone? Start with
-two minutes of synthetic data. Each breath changes both the amplitude of the
+Heart rate variability is a central tool to measure autonomic response,
+and its combination with respiratory information offers and increased
+precision in its evaluation. Cardiorespiratory coupling analyzes and compares
+the relationship between cardiac and respiratory activity.
+
+A python module for cardiorespiratory coupling and heart rate variability assessment
+using wavelet-based sequences with ECG information only.
+Start with two minutes of synthetic data. Each breath changes both the amplitude of the
 R waves and the spacing between successive beats.
 
 ## Run the example

@@ -1,6 +1,6 @@
 # Numerical validation
 
-The release comparison ran the package and the original `crc-analysis`
+The release comparison ran the package and the original [crc-analysis](https:\\github.com/edupernaj/crc-analysis)
 pipelines on the same recordings with matched settings. Both used 250 Hz
 ECG and 4 Hz resampling. The figures below count recordings, including
 repeated sessions.

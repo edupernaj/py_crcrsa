@@ -12,7 +12,7 @@ a respiratory-band trace and beat-level RR intervals.
 ## Try a two-minute recording
 
 With Python 3.11 or newer, run the following in a fresh environment.
-The example generates synthetic R waves, so you need no participant files.
+The example generates synthetic R waves, so no real ECG recordings are required.
 
 ```sh
 git clone https://github.com/edupernaj/py_crcrsa.git
@@ -68,7 +68,7 @@ Across two research datasets, 118 recordings matched the reference
 implementation in 2,558 numerical comparisons. Both implementations rejected
 two more recordings for poor beat detection. These checks establish agreement
 under matched settings. Physiological interpretation requires independent
-validation. For research use only.
+validation. This python package is interded for use in research only.
 
 - [Worked example and input guide](https://github.com/edupernaj/py_crcrsa/blob/main/docs/index.md)
 - [Signal processing and references](https://github.com/edupernaj/py_crcrsa/blob/main/docs/methods.md)
