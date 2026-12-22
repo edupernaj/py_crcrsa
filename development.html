@@ -413,6 +413,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#publishing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Publishing
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -463,6 +474,17 @@
     <span class="md-ellipsis">
       
         Preview the website
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#publishing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Publishing
       
     </span>
   </a>
@@ -520,9 +542,14 @@ Edit the Markdown pages in <code>docs/</code> and the navigation in <code>mkdocs
 When adding a page, link it from the README if it should also be visible
 to package users.</p>
 <p>For a static build run <code>.venv-docs/bin/mkdocs build --strict</code>. Preview
-<code>site/index.html</code> or serve the entire <code>site/</code> directory. Before deployment,
-set <code>site_url</code> in <code>mkdocs.yml</code> to the chosen public URL and rebuild.
-The build contains no publishing step.</p>
+<code>site/index.html</code> or serve the entire <code>site/</code> directory.</p>
+<h2 id="publishing">Publishing</h2>
+<p>The Documentation workflow checks the site on documentation pull requests
+targeting <code>main</code>. After merge, it builds the site again and deploys only
+<code>site/</code> to <a href="https://edupernaj.github.io/py_crcrsa/">GitHub Pages</a>.
+To republish manually, run the workflow on <code>main</code> from the Actions tab.
+Local builds do not publish anything. Leave the historical <code>gh-pages</code>
+branch separate.</p>
 <p>To refresh the example figure, run <code>examples/quickstart.py</code> in an empty
 working directory with the package installed. Copy only its synthetic
 <code>crc.png</code> to <code>docs/assets/synthetic-crc.png</code>.</p>
