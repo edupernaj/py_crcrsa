@@ -41,9 +41,16 @@ When adding a page, link it from the README if it should also be visible
 to package users.
 
 For a static build run `.venv-docs/bin/mkdocs build --strict`. Preview
-`site/index.html` or serve the entire `site/` directory. Before deployment,
-set `site_url` in `mkdocs.yml` to the chosen public URL and rebuild.
-The build contains no publishing step.
+`site/index.html` or serve the entire `site/` directory.
+
+## Publishing
+
+The Documentation workflow checks the site on documentation pull requests
+targeting `main`. After merge, it builds the site again and deploys only
+`site/` to [GitHub Pages](https://edupernaj.github.io/py_crcrsa/).
+To republish manually, run the workflow on `main` from the Actions tab.
+Local builds do not publish anything. Leave the historical `gh-pages`
+branch separate.
 
 To refresh the example figure, run `examples/quickstart.py` in an empty
 working directory with the package installed. Copy only its synthetic

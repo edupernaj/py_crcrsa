@@ -1,4 +1,5 @@
 site_name: py-crcrsa
+site_url: https://edupernaj.github.io/py_crcrsa/
 site_description: Wavelet analysis of cardiorespiratory coupling and respiratory heart rate variability from ECG
 repo_url: https://github.com/edupernaj/py_crcrsa
 use_directory_urls: false
