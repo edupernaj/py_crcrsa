@@ -9,6 +9,12 @@ a respiratory-band trace and beat-level RR intervals.
 | When do RR intervals and ECG-derived respiration vary together? | `crc_assessment` | Coherence-weighted cross-wavelet power |
 | How much RR variability occurs near the breathing frequency? | `rsa_assessment` | RR wavelet power in ms² |
 
+[Documentation](https://edupernaj.github.io/py_crcrsa/) · [API reference](https://edupernaj.github.io/py_crcrsa/api.html)
+
+## Installation
+
+For the published release, use `python -m pip install py-crcrsa` and import `py_crcrsa`.
+
 ## Try a two-minute recording
 
 With Python 3.11 or newer, run the following in a fresh environment.
