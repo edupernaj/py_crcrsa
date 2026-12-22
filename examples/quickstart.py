@@ -36,7 +36,7 @@ def main() -> None:
     # Time-domain HRV uses the original beat intervals.
     hrv = crc.time_domain_hrv()
     print(f"Mean RR: {hrv.mean_rr_ms:.1f} ms, RMSSD: {hrv.rmssd_ms:.1f} ms")
-    # Uncomment to save the CRC map and frequency profile.
+    # Save the CRC map and frequency profile.
     crc.plot().savefig("crc.png", dpi=150)
 
 

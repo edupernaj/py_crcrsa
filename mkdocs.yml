@@ -1,0 +1,29 @@
+site_name: py-crcrsa
+site_url: https://edupernaj.github.io/py_crcrsa/
+site_description: Wavelet analysis of cardiorespiratory coupling and respiratory heart rate variability from ECG
+repo_url: https://github.com/edupernaj/py_crcrsa
+use_directory_urls: false
+theme:
+  name: material
+  font: false
+  palette:
+    primary: teal
+    accent: indigo
+  features:
+    - content.code.copy
+    - navigation.footer
+markdown_extensions:
+  - tables
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - pymdownx.arithmatex:
+      generic: true
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js
+nav:
+  - Getting started: index.md
+  - Signal processing: methods.md
+  - API reference: api.md
+  - Validation: validation.md
+  - Development: development.md

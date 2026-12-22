@@ -1,89 +1,80 @@
 # py-crcrsa
 
-Wavelet analysis of cardiorespiratory coupling (CRC) and respiratory heart rate
-variability from a raw ECG. Install the local project with Python 3.11 or newer and
-`python -m pip install .`, or run `poetry install` for development.
+Measure cardiorespiratory coupling (CRC) and respiratory heart rate variability
+from a three-channel or 12-lead ECG. Both pipelines return time–frequency maps,
+a respiratory-band trace and beat-level RR intervals.
 
-## Run the example
+| Question | Function | Output |
+| --- | --- | --- |
+| When do RR intervals and ECG-derived respiration vary together? | `crc_assessment` | Coherence-weighted cross-wavelet power |
+| How much RR variability occurs near the breathing frequency? | `rsa_assessment` | RR wavelet power in ms² |
 
-After installing dependencies, run [quickstart.py](examples/quickstart.py)
-from the repository root after running `poetry install`.
+## Try a two-minute recording
+
+With Python 3.11 or newer, run the following in a fresh environment.
+The example generates synthetic R waves, so no real ECG recordings are required.
 
 ```sh
-poetry run python examples/quickstart.py
+git clone https://github.com/edupernaj/py_crcrsa.git
+cd py_crcrsa
+python -m pip install .
+python examples/quickstart.py
 ```
 
-The example generates two minutes of synthetic ECG at 12 breaths/min.
-Compare the breathing rate estimated from EDR with the supplied RSA target
-of 0.20 Hz. It also prints CRC, RR wavelet power, mean RR and RMSSD.
-To use your own ECG, replace the synthetic array and set the sampling rate.
-For spontaneous breathing, omit `resp_freq` from the RSA call.
+The [example](https://github.com/edupernaj/py_crcrsa/blob/main/examples/quickstart.py)
+modulates beat spacing and R-wave amplitude at **12 breaths/min**.
+A reference run estimated **12.2 breaths/min** from the ECG and measured
+**30.5 ms RMSSD**. It saves `crc.png` in the working directory.
 
-## One recording
+![Synthetic CRC map with a sustained peak near 0.20 Hz and its time-mean frequency profile](https://raw.githubusercontent.com/edupernaj/py_crcrsa/main/docs/assets/synthetic-crc.png)
 
-Supply a finite ECG array with channels in rows and samples in columns. The
-transpose is also accepted. Use three R/M/L channels or 12 leads in the order
-V1–V6, I, II, III, aVR, aVL, aVF. The initial reference recordings used 250 Hz.
-Provide at least 30 seconds. The 37 Hz low-pass filter requires an acquisition
-rate above 74 Hz. A 50 Hz notch is applied when the sampling rate exceeds 100 Hz.
+The horizontal band near 0.20 Hz follows the simulated breathing rhythm.
+Shading marks regions susceptible to edge effects.
+
+## Analyze your own ECG
+
+Supply a finite NumPy array with one row per channel and one column per
+sample, or its transpose. Use at least 30 seconds at more than 74 Hz.
+Channel order is R, M, L or V1–V6, I, II, III, aVR, aVL, aVF.
 
 ```python
+import numpy as np
 from py_crcrsa import crc_assessment, rsa_assessment
 
-result = crc_assessment(ecg, fs=250)
-print(result.resp_freq, result.resp_freq_source, result.resp_rate_bpm)
-figure = result.plot()
-hrv = result.time_domain_hrv()
+# ecg is your raw recording, sampled here at 250 Hz.
+crc = crc_assessment(ecg, fs=250)
+rsa = rsa_assessment(ecg, fs=250, resp_freq=12 / 60)
 
-# Use a prescribed target of 12 breaths/min for the RR power summary.
-rsa = rsa_assessment(ecg, fs=250, resp_freq=0.2)
+print(crc.resp_rate_bpm, crc.resp_freq_source)
+print(crc.time_domain_hrv().rmssd_ms)
+print(np.nanmedian(rsa.median_power))
+crc.plot().savefig("coupling.png", dpi=150)
 ```
 
-By default the strongest Welch spectral peak in the filtered ECG-derived
-respiration (EDR) signal sets one reference frequency for the recording.
-Both pipelines default to the CPT preprocessing band, `resp_band=(0.08, 0.7)` Hz,
-for EDR filtering and peak selection. The wavelet grid ends at 0.6 Hz, so an
-automatic peak above 0.6 Hz raises a ValueError. Supplying
-`resp_freq` in Hz bypasses peak selection. Both calls require usable EDR and
-beat detections. For a changing paced protocol, apply the known schedule to
-the full maps in the research workflow.
+Omit `resp_freq` to estimate one breathing frequency from ECG-derived
+respiration (EDR). For paced breathing, supply the target in Hz.
+`resp_freq` centers the summaries. Changing `resp_band` filters the EDR
+differently and can change the entire CRC map.
 
-The frequency reference determines the band for `result.median_crc` and
-`rsa.median_power`. Summaries span ±0.05 Hz around the reference, with a
-0.04 Hz lower limit and a cone-of-influence mask. The full maps
-(`result.crc`, `rsa.power`) have one row per frequency and one column per
-timestamp. `result.plot()` shows the CRC map and the mean CRC per frequency.
+## Methods and reproducibility
 
-## Time-domain measurements
+Both pipelines use a Morlet wavelet transform. CRC combines squared
+cross-wavelet magnitude with wavelet coherence. The RSA pipeline computes
+power from mean-centered RR intervals. Each band summary takes the median
+across frequencies within ±0.05 Hz at each timestamp and masks unreliable
+edges with `NaN`.
 
-`result.rr_intervals` is the uniformly resampled RR series in ms (default
-4 Hz). `result.beat_rr_ms` and `result.beat_times_s` retain the original
-intervals and their end times. `time_domain_hrv()` uses the original intervals
-and returns mean RR, sample standard deviation of RR, RMSSD in milliseconds,
-and counts of accepted intervals and adjacent pairs. The 250–2500 ms screen
-checks plausibility only. To restrict analysis to reviewed normal intervals,
-pass a boolean `interval_mask` with one entry per beat interval. Excluded
-intervals break consecutive pairs.
+Across two research datasets, 118 recordings matched the reference
+implementation in 2,558 numerical comparisons. Both implementations rejected
+two more recordings for poor beat detection. These checks establish agreement
+under matched settings. Physiological interpretation requires independent
+validation. This python package is interded for use in research only.
 
-For already resampled data, import `calculate_crc` or `calculate_rsa` directly
-from `py_crcrsa`. Run the synthetic tests with `poetry run pytest`.
+- [Worked example and input guide](https://github.com/edupernaj/py_crcrsa/blob/main/docs/index.md)
+- [Signal processing and references](https://github.com/edupernaj/py_crcrsa/blob/main/docs/methods.md)
+- [API and output units](https://github.com/edupernaj/py_crcrsa/blob/main/docs/api.md)
+- [Validation protocols and limitations](https://github.com/edupernaj/py_crcrsa/blob/main/docs/validation.md)
+- [Development and documentation preview](https://github.com/edupernaj/py_crcrsa/blob/main/docs/development.md)
 
-## Compatibility checks
-
-The [compatibility workflow](.github/workflows/compatibility.yml) tests the
-installed wheel on Python 3.11–3.15 with the newest compatible dependencies
-selected by pip. A separate Python 3.11 job pins all four direct dependencies
-to their declared minimums. Update that job when changing the minimums.
-
-To reproduce the minimum check from the repository root on macOS or Linux,
-use a fresh environment outside the Poetry project environment.
-
-```sh
-python3.11 -m venv .venv-min
-source .venv-min/bin/activate
-python -m pip install . pytest numpy==2.2.6 scipy==1.15.3 matplotlib==3.10.3 pycwt==0.5.0b0
-python -m pip check
-python -m pytest -q tests
-MPLBACKEND=Agg python examples/quickstart.py
-deactivate
-```
+[MIT license](https://github.com/edupernaj/py_crcrsa/blob/main/LICENSE) ·
+[Report an issue](https://github.com/edupernaj/py_crcrsa/issues)
